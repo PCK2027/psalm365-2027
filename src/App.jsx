@@ -6,37 +6,68 @@ import Home from "./pages/Home";
 import Devotion from "./pages/Devotion";
 import Calendar from "./pages/Calendar";
 import Guide from "./pages/Guide";
+import Login from "./pages/Login";
 
 import "./App.css";
 
 export default function App() {
+
+  // =====================================
+  // 網站頁面狀態
+  // =====================================
+
   const [page, setPage] = useState("home");
+
+  // =====================================
+  // 目前選擇的靈修日期
+  // =====================================
 
   const [selectedDate, setSelectedDate] =
     useState("2027-01-01");
 
-  const [isPreview, setIsPreview] = useState(false);
-
+  // =====================================
   // 開啟指定日期的靈修
-  const openDevotion = (date, preview = false) => {
+  // =====================================
+
+  const openDevotion = (date) => {
     setSelectedDate(date);
-    setIsPreview(preview);
     setPage("devotion");
   };
 
-  // 首頁預覽按鈕
-  const handlePreview = () => {
-    openDevotion("2027-01-01", true);
-  };
-
+  // =====================================
   // 切換頁面
+  // =====================================
+
   const changePage = (nextPage) => {
     setPage(nextPage);
-
-    if (nextPage !== "devotion") {
-      setIsPreview(false);
-    }
   };
+
+  // =====================================
+  // 會員登入成功後
+  // 自動進入每日靈修
+  // =====================================
+
+  const handleLoginSuccess = () => {
+
+    // 預設顯示2027年1月1日
+    setSelectedDate("2027-01-01");
+
+    // 自動切換到每日靈修
+    setPage("devotion");
+
+  };
+
+  // =====================================
+  // 網站選單
+  // =====================================
+
+  const navigationItems = [
+    ["home", "首頁"],
+    ["devotion", "每日靈修"],
+    ["calendar", "全年日曆"],
+    ["guide", "靈修指南"],
+    ["login", "🔐 會員登入"],
+  ];
 
   return (
     <div
@@ -47,12 +78,15 @@ export default function App() {
         fontFamily: '"Noto Sans TC", sans-serif',
       }}
     >
-      {/* 網站標題 */}
+
+      {/* =====================================
+          網站標題
+      ===================================== */}
 
       <header
         style={{
-          backgroundColor: "#24476B",
-          color: "#FFFFFF",
+          backgroundColor: "#16d410",
+          color: "#190e0e96",
           padding: "20px 16px",
           textAlign: "center",
         }}
@@ -66,7 +100,9 @@ export default function App() {
         </p>
       </header>
 
-      {/* 網站選單 */}
+      {/* =====================================
+          網站選單
+      ===================================== */}
 
       <nav
         aria-label="主要導覽"
@@ -79,25 +115,26 @@ export default function App() {
           backgroundColor: "#FFFFFF",
         }}
       >
-        {[
-          ["home", "首頁"],
-          ["devotion", "每日靈修"],
-          ["calendar", "全年日曆"],
-          ["guide", "靈修指南"],
-        ].map(([key, label]) => (
+        {navigationItems.map(([key, label]) => (
           <button
             key={key}
             type="button"
             onClick={() => changePage(key)}
-            aria-current={page === key ? "page" : undefined}
+            aria-current={
+              page === key ? "page" : undefined
+            }
             style={{
               padding: "10px 16px",
               borderRadius: "8px",
               border: "1px solid #24476B",
               backgroundColor:
-                page === key ? "#24476B" : "#FFFFFF",
+                page === key
+                  ? "#24476B"
+                  : "#FFFFFF",
               color:
-                page === key ? "#FFFFFF" : "#24476B",
+                page === key
+                  ? "#FFFFFF"
+                  : "#24476B",
               cursor: "pointer",
               fontSize: "15px",
             }}
@@ -107,7 +144,9 @@ export default function App() {
         ))}
       </nav>
 
-      {/* 頁面內容 */}
+      {/* =====================================
+          頁面內容
+      ===================================== */}
 
       <main
         style={{
@@ -116,52 +155,64 @@ export default function App() {
           padding: "20px 16px",
         }}
       >
+
+        {/* =====================================
+            首頁
+        ===================================== */}
+
         {page === "home" && (
-          <Home onPreview={handlePreview} />
+          <Home />
         )}
+
+        {/* =====================================
+            每日靈修
+        ===================================== */}
 
         {page === "devotion" && (
-          <>
-            {isPreview && (
-              <div
-                role="status"
-                style={{
-                  backgroundColor: "#FFF3CD",
-                  color: "#664D03",
-                  padding: "14px",
-                  borderRadius: "10px",
-                  marginBottom: "20px",
-                }}
-              >
-                🔎 預覽模式：2027年1月1日
-
-                <p style={{ marginBottom: 0 }}>
-                  此頁面供測試使用。
-                  預覽模式不應計入正式完成進度。
-                </p>
-              </div>
-            )}
-
-            <Devotion
-              selectedDate={selectedDate}
-              devotionDate={selectedDate}
-              isPreview={isPreview}
-            />
-          </>
+          <Devotion
+            selectedDate={selectedDate}
+            devotionDate={selectedDate}
+            isPreview={false}
+          />
         )}
+
+        {/* =====================================
+            全年日曆
+        ===================================== */}
 
         {page === "calendar" && (
           <Calendar
             onSelectDate={(date) =>
-              openDevotion(date, false)
+              openDevotion(date)
             }
           />
         )}
 
-        {page === "guide" && <Guide />}
+        {/* =====================================
+            靈修指南
+        ===================================== */}
+
+        {page === "guide" && (
+          <Guide />
+        )}
+
+        {/* =====================================
+            會員登入
+            Supabase Auth
+        ===================================== */}
+
+        {page === "login" && (
+          <Login
+            onLoginSuccess={handleLoginSuccess}
+            onBackHome={() => changePage("home")}
+          />
+        )}
+
       </main>
 
-      {/* 頁尾 */}
+      {/* =====================================
+          頁尾
+      ===================================== */}
 
       <footer
         style={{
@@ -173,6 +224,7 @@ export default function App() {
       >
         © 2027 詩篇365．與主同行
       </footer>
+
     </div>
   );
 }

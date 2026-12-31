@@ -508,13 +508,6 @@ export default function Devotion({
               {devotion.scripture_reference}
             </h3>
 
-            <p style={textStyle}>
-
-              {devotion.scripture_zh?.trim() ||
-                "完整經文尚未匯入，請先按上述經文出處閱讀聖經。"}
-
-            </p>
-
             {isDemo && (
 
               <p

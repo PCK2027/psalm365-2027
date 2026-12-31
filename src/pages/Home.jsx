@@ -1,15 +1,6 @@
 // src/pages/Home.jsx
 
-export default function Home({ onPreview }) {
-  // 開啟2027年1月1日預覽
-  const handlePreview = () => {
-    if (typeof onPreview === "function") {
-      onPreview();
-    } else {
-      console.error("預覽功能尚未連接 App.jsx");
-    }
-  };
-
+export default function Home() {
   return (
     <div
       style={{
@@ -34,7 +25,7 @@ export default function Home({ onPreview }) {
             marginBottom: "16px",
           }}
         >
-          詩篇365．與主同行
+          為甚麼要每天閱讀詩篇？
         </h1>
 
         <p
@@ -44,23 +35,17 @@ export default function Home({ onPreview }) {
             lineHeight: 1.8,
           }}
         >
-          2027年每日靈修與生命成長記錄
+          當我們不知道如何禱告時，詩篇提供了合適的言語。
+當我們感到喜樂時，詩篇教導我們讚美。
+當我們經歷痛苦時，詩篇容許我們哀哭。
+當我們犯罪時，詩篇引導我們悔改。
+當我們迷惘時，詩篇幫助我們重新信靠神。
+因此，詩篇本身就是上帝賜給我們的靈修書。
         </p>
 
-        <p
-          style={{
-            color: "#666666",
-            lineHeight: 1.9,
-            marginTop: "20px",
-          }}
-        >
-          讓我們透過365日的詩篇閱讀，
-          每天親近神、默想祂的話語，
-          並記錄生命中的領受與成長。
-        </p>
       </section>
 
-      {/* 預覽區 */}
+      {/* 靈修旅程介紹 */}
 
       <section
         style={{
@@ -73,119 +58,27 @@ export default function Home({ onPreview }) {
           boxShadow: "0 4px 12px rgba(0,0,0,0.06)",
         }}
       >
-        <div
-          style={{
-            display: "inline-block",
-            backgroundColor: "#C5A46D",
-            color: "#FFFFFF",
-            padding: "6px 16px",
-            borderRadius: "20px",
-            fontSize: "14px",
-            marginBottom: "16px",
-          }}
-        >
-          🔎 預覽模式
-        </div>
-
-        <h2
-          style={{
-            color: "#24476B",
-            fontSize: "26px",
-            marginBottom: "12px",
-          }}
-        >
-          📖 預覽2027年1月1日
-        </h2>
 
         <p
           style={{
-            color: "#24476B",
-            fontSize: "18px",
-            fontWeight: "bold",
+            color: "#555555",
+            fontSize: "17px",
+            lineHeight: 1.9,
+            marginTop: "20px",
           }}
         >
-          Day 1 / 365
-        </p>
-
-        <p
-          style={{
-            color: "#444444",
-            fontSize: "18px",
-            marginTop: "12px",
-          }}
-        >
-          今日經文：詩篇第1篇
-        </p>
-
-        <h3
-          style={{
-            color: "#24476B",
-            fontSize: "22px",
-            marginTop: "16px",
-          }}
-        >
-          滋養生命的話語
-        </h3>
-
-        <p
-          style={{
-            color: "#666666",
-            fontSize: "16px",
-            fontStyle: "italic",
-          }}
-        >
-          The Nourishing Word
+          《詩篇》原本是古代以色列人在敬拜中使用的詩歌集。上帝的子民透過歌唱、誦讀和禱告，讓上帝的話深深進入思想和心靈。早期基督徒同樣使用詩篇敬拜和禱告。歷代教會亦十分重視詩篇在信徒屬靈生命中的地位。
         </p>
 
         <p
           style={{
             color: "#555555",
+            fontSize: "17px",
             lineHeight: 1.9,
-            marginTop: "20px",
-          }}
-        >
-          2027年的靈修旅程即將開始！
-          現在就預覽第一天的內容，
-          預備透過神的話語滋養生命。
-        </p>
-
-        {/* 預覽按鈕 */}
-
-        <button
-          type="button"
-          onClick={handlePreview}
-          disabled={typeof onPreview !== "function"}
-          style={{
-            display: "inline-block",
-            width: "100%",
-            maxWidth: "340px",
-            backgroundColor: "#24476B",
-            color: "#FFFFFF",
-            padding: "16px 24px",
-            border: "none",
-            borderRadius: "12px",
-            fontSize: "18px",
-            fontWeight: "bold",
-            cursor:
-              typeof onPreview === "function"
-                ? "pointer"
-                : "not-allowed",
-            marginTop: "24px",
-          }}
-        >
-          📖 開始預覽第一天靈修
-        </button>
-
-        <p
-          style={{
-            color: "#777777",
-            fontSize: "13px",
             marginTop: "16px",
-            lineHeight: 1.7,
           }}
         >
-          預覽功能供網站測試使用。
-          預覽不應計入正式靈修完成進度。
+          馬丁路德曾稱詩篇為一本「袖珍聖經」，因為詩篇包含了創造、救恩歷史、神的屬性、人的本性、罪與救贖等重要的信仰真理。然而，詩篇的價值並不只在於提供神學知識。詩篇與其他聖經書卷一樣，是上帝所默示的話語；但它有一個特別之處：詩篇不只是讓我們認識神，更教導我們如何向上帝說話。
         </p>
       </section>
 
@@ -225,10 +118,21 @@ export default function Home({ onPreview }) {
             color: "#444444",
           }}
         >
-          <li>Adore｜讚美與感恩</li>
-          <li>Admit｜認罪與反省</li>
-          <li>Aspire｜立志與實踐</li>
-          <li>Personal Prayer｜個人禱告</li>
+          <li>
+            Adore｜讚美與感恩
+          </li>
+
+          <li>
+            Admit｜認罪與反省
+          </li>
+
+          <li>
+            Aspire｜立志與實踐
+          </li>
+
+          <li>
+            Personal Prayer｜個人禱告
+          </li>
         </ol>
 
         <p
@@ -236,10 +140,24 @@ export default function Home({ onPreview }) {
             color: "#777777",
             fontSize: "14px",
             marginTop: "16px",
+            lineHeight: 1.8,
+          }}
+        >
+          透過每日反思與禱告，
+          將神的話語應用在生活中，
+          並記錄個人的屬靈生命成長。
+        </p>
+
+        <p
+          style={{
+            color: "#777777",
+            fontSize: "14px",
+            marginTop: "16px",
+            lineHeight: 1.8,
           }}
         >
           個人反思輸入及儲存功能，
-          需要在每日靈修頁面完成。
+          請於每日靈修頁面使用。
         </p>
       </section>
     </div>
