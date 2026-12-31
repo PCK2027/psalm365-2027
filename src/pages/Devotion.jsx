@@ -1,21 +1,45 @@
-import { useState } from 'react'
+import { useState } from "react";
+import ReflectionForm from "../components/ReflectionForm";
 
 // =====================================
 // 1. 2027年日期計算
 // =====================================
 
+// 網頁顯示日期
 function getDevotionDate(dayNumber) {
   const date = new Date(
     Date.UTC(2027, 0, dayNumber)
-  )
+  );
 
-  const year = date.getUTCFullYear()
-  const month = date.getUTCMonth() + 1
-  const day = date.getUTCDate()
+  const year = date.getUTCFullYear();
+  const month = date.getUTCMonth() + 1;
+  const day = date.getUTCDate();
 
-  return `${year}年${month}月${day}日`
+  return `${year}年${month}月${day}日`;
 }
 
+// Supabase 日期格式 YYYY-MM-DD
+function getDevotionDateISO(dayNumber) {
+  const date = new Date(
+    Date.UTC(2027, 0, dayNumber)
+  );
+
+  return date.toISOString().slice(0, 10);
+}
+
+// 確保日期介乎1至365日
+function normalizeDay(value) {
+  const parsed = Number(value);
+
+  if (!Number.isFinite(parsed)) {
+    return 1;
+  }
+
+  return Math.min(
+    365,
+    Math.max(1, Math.trunc(parsed))
+  );
+}
 
 // =====================================
 // 2. 首三日示範靈修資料
@@ -23,22 +47,21 @@ function getDevotionDate(dayNumber) {
 
 const sampleDevotions = [
   {
-    date: '2027年1月1日',
-    title: '滋養生命的話語',
-    scripture: '詩篇第1篇',
+    date: "2027年1月1日",
+    title: "滋養生命的話語",
+    scripture: "詩篇第1篇",
   },
   {
-    date: '2027年1月2日',
-    title: '不被恐懼轄制',
-    scripture: '詩篇2:1-4',
+    date: "2027年1月2日",
+    title: "不被恐懼轄制",
+    scripture: "詩篇2:1-4",
   },
   {
-    date: '2027年1月3日',
-    title: '投靠神',
-    scripture: '詩篇2:5-12',
+    date: "2027年1月3日",
+    title: "投靠神",
+    scripture: "詩篇2:5-12",
   },
-]
-
+];
 
 // =====================================
 // 3. 每日靈修頁面
@@ -46,22 +69,16 @@ const sampleDevotions = [
 
 function Devotion({ selectedDay = 1 }) {
 
-  // 確保日期介乎1至365日
-  const parsedDay = Number(selectedDay)
-
-  const initialDay = Number.isFinite(parsedDay)
-    ? Math.min(365, Math.max(1, Math.trunc(parsedDay)))
-    : 1
-
   // 當前靈修日數
-  const [day, setDay] = useState(initialDay)
+  const [day, setDay] = useState(
+    () => normalizeDay(selectedDay)
+  );
 
   // 中英文切換
-  const [language, setLanguage] = useState('zh')
+  const [language, setLanguage] = useState("zh");
 
   // 字體大小
-  const [fontSize, setFontSize] = useState(18)
-
+  const [fontSize, setFontSize] = useState(18);
 
   // =====================================
   // 4. 取得當日靈修資料
@@ -69,44 +86,61 @@ function Devotion({ selectedDay = 1 }) {
 
   const devotion = sampleDevotions[day - 1] || {
     date: getDevotionDate(day),
-    title: '靈修內容準備中',
-    scripture: '閱讀安排尚未匯入',
-  }
+    title: "靈修內容準備中",
+    scripture: "閱讀安排尚未匯入",
+  };
 
+  // Supabase 使用的日期
+  const devotionDate = getDevotionDateISO(day);
 
   // =====================================
   // 5. 日期切換
   // =====================================
 
+  function changeDay(nextDay) {
+
+    const normalizedDay = normalizeDay(nextDay);
+
+    if (normalizedDay === day) {
+      return;
+    }
+
+    const confirmed = window.confirm(
+      "切換日期前，請確認已儲存靈修反思。\n\n" +
+      "尚未儲存的內容可能會遺失。\n\n" +
+      "確定要切換日期嗎？"
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    setDay(normalizedDay);
+  }
+
   function previousDay() {
-    setDay(currentDay =>
-      Math.max(1, currentDay - 1)
-    )
+    changeDay(day - 1);
   }
 
   function nextDay() {
-    setDay(currentDay =>
-      Math.min(365, currentDay + 1)
-    )
+    changeDay(day + 1);
   }
-
 
   // =====================================
   // 6. 字體大小
   // =====================================
 
   function decreaseFontSize() {
-    setFontSize(size =>
+    setFontSize((size) =>
       Math.max(14, size - 2)
-    )
+    );
   }
 
   function increaseFontSize() {
-    setFontSize(size =>
+    setFontSize((size) =>
       Math.min(30, size + 2)
-    )
+    );
   }
-
 
   // =====================================
   // 7. 網站畫面
@@ -140,14 +174,16 @@ function Devotion({ selectedDay = 1 }) {
 
           <button
             type="button"
-            onClick={() => setLanguage('zh')}
+            onClick={() => setLanguage("zh")}
+            aria-pressed={language === "zh"}
           >
             中文
           </button>
 
           <button
             type="button"
-            onClick={() => setLanguage('en')}
+            onClick={() => setLanguage("en")}
+            aria-pressed={language === "en"}
           >
             English
           </button>
@@ -155,6 +191,7 @@ function Devotion({ selectedDay = 1 }) {
           <button
             type="button"
             onClick={decreaseFontSize}
+            disabled={fontSize <= 14}
           >
             A-
           </button>
@@ -162,6 +199,7 @@ function Devotion({ selectedDay = 1 }) {
           <button
             type="button"
             onClick={increaseFontSize}
+            disabled={fontSize >= 30}
           >
             A+
           </button>
@@ -174,7 +212,7 @@ function Devotion({ selectedDay = 1 }) {
             lineHeight: 1.9,
           }}
         >
-          {language === 'zh'
+          {language === "zh"
             ? `請閱讀${devotion.scripture}。`
             : `Please read ${devotion.scripture}.`}
         </p>
@@ -217,50 +255,15 @@ function Devotion({ selectedDay = 1 }) {
       </section>
 
 
-      {/* 我的靈修反思 */}
-      <section className="card">
+      {/* =====================================
+          我的靈修反思
+          ReflectionForm + Supabase
+      ===================================== */}
 
-        <h2>我的靈修反思</h2>
-
-        <label htmlFor="adore">
-          ① 認識神 Adore
-        </label>
-
-        <textarea
-          key={`adore-${day}`}
-          id="adore"
-          placeholder="今天的經文讓我對神有甚麼新的認識？我可以為甚麼讚美祂？"
-        />
-
-
-        <label htmlFor="admit">
-          ② 省察自己 Admit
-        </label>
-
-        <textarea
-          key={`admit-${day}`}
-          id="admit"
-          placeholder="今天的經文指出我生命中哪些地方需要悔改、調整或成長？"
-        />
-
-
-        <label htmlFor="aspire">
-          ③ 回應實踐 Aspire
-        </label>
-
-        <textarea
-          key={`aspire-${day}`}
-          id="aspire"
-          placeholder="今天我可以如何將神的話語實踐在生活中？"
-        />
-
-
-        <p className="date">
-          個人筆記儲存功能將於連接 Supabase 後啟用。
-          目前輸入的內容不會永久保存。
-        </p>
-
-      </section>
+      <ReflectionForm
+        key={day}
+        devotionDate={devotionDate}
+      />
 
 
       {/* 上一日、下一日 */}
@@ -289,7 +292,7 @@ function Devotion({ selectedDay = 1 }) {
       </section>
 
     </>
-  )
+  );
 }
 
-export default Devotion
+export default Devotion;
