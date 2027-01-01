@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import Home from "./pages/Home";
 import Devotion from "./pages/Devotion";
-import Calendar from "./pages/Calendar";
+
 import Guide from "./pages/Guide";
 import Login from "./pages/Login";
 
