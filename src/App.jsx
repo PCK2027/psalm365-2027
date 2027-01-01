@@ -64,7 +64,6 @@ export default function App() {
   const navigationItems = [
     ["home", "首頁"],
     ["devotion", "每日靈修"],
-    ["calendar", "全年日曆"],
     ["guide", "靈修指南"],
     ["login", "🔐 會員登入"],
   ];
@@ -173,18 +172,6 @@ export default function App() {
             selectedDate={selectedDate}
             devotionDate={selectedDate}
             isPreview={false}
-          />
-        )}
-
-        {/* =====================================
-            全年日曆
-        ===================================== */}
-
-        {page === "calendar" && (
-          <Calendar
-            onSelectDate={(date) =>
-              openDevotion(date)
-            }
           />
         )}
 
