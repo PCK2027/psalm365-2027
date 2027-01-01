@@ -91,12 +91,10 @@ export default function App() {
         }}
       >
         <h1 style={{ margin: 0 }}>
-          詩篇365．與主同行
+          詩．與主同行
         </h1>
 
-        <p style={{ marginBottom: 0 }}>
-          2027年每日靈修與生命成長記錄
-        </p>
+      
       </header>
 
       {/* =====================================
@@ -209,7 +207,7 @@ export default function App() {
           fontSize: "14px",
         }}
       >
-        © 2027 詩篇365．與主同行
+        © 2027 詩．與主同行
       </footer>
 
     </div>
