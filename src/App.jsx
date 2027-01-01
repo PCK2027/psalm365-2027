@@ -85,8 +85,8 @@ export default function App() {
 
       <header
         style={{
-          backgroundColor: "#16d410",
-          color: "#190e0e96",
+          backgroundColor: "#0a6806",
+          color: "#fffefe",
           padding: "20px 16px",
           textAlign: "center",
         }}
@@ -218,7 +218,7 @@ export default function App() {
         style={{
           textAlign: "center",
           padding: "24px",
-          color: "#666666",
+          color: "#ffffff",
           fontSize: "14px",
         }}
       >
