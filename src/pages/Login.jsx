@@ -690,7 +690,7 @@ export default function Login({
               margin: "0 0 8px",
             }}
           >
-            詩篇365．與主同行
+            詩．與主同行
           </h2>
 
           <p
@@ -1288,7 +1288,7 @@ export default function Login({
           }}
         >
 
-          © 2027 詩篇365．與主同行
+          © 2027 詩．與主同行
 
           <br />
 
